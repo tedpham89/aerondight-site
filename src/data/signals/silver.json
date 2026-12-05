@@ -1,6 +1,10 @@
 {
  "signals": [
   {
+   "date": "2026-12-04",
+   "symbol": "HL"
+  },
+  {
    "date": "2026-11-05",
    "symbol": "NEM"
   },
