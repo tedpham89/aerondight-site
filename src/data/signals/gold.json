@@ -1,6 +1,10 @@
 {
  "signals": [
   {
+   "date": "2026-12-08",
+   "symbol": "RH"
+  },
+  {
    "date": "2026-12-03",
    "symbol": "ANET"
   },
