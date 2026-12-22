@@ -1,0 +1,61 @@
+<div id="gex" data-intraday="/api/gex/intraday" data-eod="/api/gex/eod">
+  <header>
+    <div>
+      <h1>Gamma exposure</h1>
+      <p class="muted" id="asof">Loading data</p>
+    </div>
+    <div class="seg" id="mode" role="group" aria-label="Data"></div>
+  </header>
+  <p id="message" role="status" hidden></p>
+
+  <div class="filters">
+    <div class="seg" id="ticker" role="group" aria-label="Ticker"></div>
+    <div class="seg" id="preset" role="group" aria-label="Expirations"></div>
+    <details id="dates"><summary>Pick dates</summary><div class="menu" id="dateList"></div></details>
+    <div class="seg" id="view" role="group" aria-label="Bars"></div>
+  </div>
+
+  <section class="tiles" id="tiles"></section>
+  <p id="reading"></p>
+
+  <section class="card">
+    <div class="head">
+      <h2>GEX by strike</h2>
+      <div class="seg zoom" role="group" aria-label="Zoom around the current price">
+        <button type="button" id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button>
+        <output id="zoomLevel" title="Prices shown, from the current price"></output>
+        <button type="button" id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button>
+      </div>
+    </div>
+    <p class="muted" id="strikeSub"></p>
+    <div class="legend" id="legend"></div>
+    <div class="chart" id="strikes" tabindex="0" role="img"></div>
+    <h2>Net GEX if the price moves</h2>
+    <p class="muted">Every selected option recalculated at each price. Where the line crosses zero is the zero-gamma level. Crossings less than 0.5% apart are ignored.</p>
+    <div class="chart" id="profile" tabindex="0" role="img"></div>
+  </section>
+
+  <section class="card">
+    <h2>Net GEX by expiration</h2>
+    <p class="muted">Click a bar to add or remove that date. Faded dates are not in the charts above.</p>
+    <div class="chart" id="expiries"></div>
+  </section>
+
+  <details class="card table"><summary>Show the numbers as tables</summary>
+    <h2>By strike</h2><div class="scroll" id="strikeTable"></div>
+    <h2>By expiration</h2><div class="scroll" id="expiryTable"></div>
+  </details>
+
+  <section class="card notes">
+    <h2>How to read this</h2>
+    <p><strong>GEX</strong> estimates how many dollars of the underlying dealers would trade to stay hedged after a 1% move:
+      gamma × open interest × 100 × price² × 1%. Calls count as positive and puts as negative.</p>
+    <p><strong>Positive net GEX:</strong> dealers would sell rallies and buy dips, which tends to calm the market.
+      <strong>Negative net GEX:</strong> they would trade with the move, which tends to amplify it.</p>
+    <p><strong>What it cannot show:</strong> the signs assume dealers own the calls and have sold the puts, which nobody outside can verify.
+      Open interest updates once a day, so contracts opened today are not counted.</p>
+    <p><strong>Intraday</strong> follows the current price. <strong>End of day</strong> is fixed at the last market close and leaves out the options that expired that day.</p>
+    <p class="muted" id="quality"></p>
+  </section>
+  <div id="tip" hidden></div>
+</div>

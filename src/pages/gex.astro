@@ -1,0 +1,37 @@
+---
+// src/gex/ is copied from the gex-dashboard project (copy_to_site.py). Change the page there, not here.
+import "../gex/gex.css";
+import page from "../gex/gex.html?raw";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+	title="Gamma Exposure (GEX)"
+	description="Estimated dealer gamma exposure for SPX, SPY, NDX and QQQ by strike and expiration, updated every 15 minutes while the market is open."
+	pagefindIgnore
+>
+	<div class="gex-page" slot="right" set:html={page} />
+</Layout>
+
+<script src="../gex/gex.js"></script>
+
+<style is:global>
+	/* This page has no side column, so the dashboard gets the full width. */
+	main .layout-grid:has(> .gex-page) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	/* Solid background so text stays readable over the sky, like the cards on other pages. */
+	.gex-page {
+		background-color: #0b0b0b;
+		border: 1px solid #353535;
+		padding: 1.5rem;
+		min-width: 0;
+	}
+
+	@media screen and (max-width: 640px) {
+		.gex-page {
+			padding: 1rem;
+		}
+	}
+</style>

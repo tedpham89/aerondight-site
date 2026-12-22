@@ -1,6 +1,7 @@
 {
 	"name": "aerondight-site",
 	"pages_build_output_dir": "dist",
+	"kv_namespaces": [{ "binding": "GEX", "id": "25043fe468624c96a290a6627216ac94" }],
 	"vars": {
 		"CONTACT_FROM_EMAIL": "onboarding@resend.dev",
 		"CONTACT_TO_EMAIL": "trungpham89@gmail.com"

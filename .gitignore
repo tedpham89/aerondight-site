@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# private dashboard backend (holds API keys and local data); never publish
+gex-dashboard/
