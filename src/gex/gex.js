@@ -365,8 +365,13 @@ function readHash() {
 function say(text) { $('message').textContent = text || ''; $('message').hidden = !text; }
 /* Loads one mode's file and redraws when it is the mode on screen and the data is new. */
 async function load(mode) {
-  const r = await fetch(FILES[mode], { cache: 'no-cache' });  // downloads again only when the data changed
-  if (!r.ok) throw new Error('no data yet');
+  let r = null;
+  for (let attempt = 0; attempt < 3 && !r?.ok; attempt++) {  // the website gets two quick retries
+    if (attempt && !SITE.intraday) break;
+    if (attempt) await new Promise((done) => setTimeout(done, 1000));
+    r = await fetch(FILES[mode], { cache: 'no-cache' }).catch(() => null);  // downloads again only when the data changed
+  }
+  if (!r?.ok) throw new Error('no data yet');
   const next = await r.json();
   if (next.asof !== pages[mode]?.asof) pages[mode] = next;
   if (mode === state.mode && page !== pages[mode]) show(mode);
@@ -379,6 +384,7 @@ function show(mode) {
 async function setMode(mode) {
   if (mode === state.mode) return say(shownError);
   try { if (!pages[mode]) await load(mode); } catch {
+    if (SITE.intraday) return say('That view could not be loaded. Please try again in a moment.');
     return say(mode === 'eod' ? 'No end-of-day data yet. The first is saved after the market closes.' : 'No intraday data yet.');
   }
   say(shownError);
